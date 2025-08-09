@@ -1,0 +1,36 @@
+:root{
+  --purple-1: #6a2fb2;
+  --purple-2: #8b5fd6;
+  --purple-3: #e9def8;
+  --orange:  #ff8a34;
+  --bg: #fbf8ff;
+  --card: #fff;
+  --radius: 14px;
+  --gap: 12px;
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;font-family: "Helvetica Neue", Arial, sans-serif;background:linear-gradient(180deg,var(--purple-3),var(--bg));color:#222}
+.container{max-width:920px;margin:18px auto;padding:18px}
+.header{display:flex;align-items:center;gap:12px}
+.logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(45deg,var(--purple-1),var(--purple-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px;box-shadow:0 6px 18px rgba(106,47,178,0.18)}
+.h1{font-size:20px;font-weight:700}
+.card{background:var(--card);border-radius:var(--radius);padding:14px;margin-top:14px;box-shadow:0 6px 18px rgba(100,80,130,0.06)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.emojis{display:flex;gap:8px;flex-wrap:wrap}
+.emoji-btn{padding:10px;border-radius:12px;border:2px solid transparent;background:linear-gradient(180deg,#fff,#f7f6ff);cursor:pointer;font-size:26px}
+.emoji-btn.active{border-color:var(--purple-2);box-shadow:0 8px 20px rgba(138,95,214,0.16)}
+.select, textarea, input[type="time"], input[type="number"]{width:100%;padding:10px;border:2px solid #eee;border-radius:10px;font-size:16px}
+.sentence-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.remind-btn{margin-left:auto;padding:10px 14px;border-radius:10px;background:var(--purple-1);color:white;border:none;cursor:pointer}
+.small{font-size:13px;color:#666}
+.journal{min-height:120px;padding:12px;border-radius:10px;border:2px dashed #eee;background:linear-gradient(180deg,#fff,#fcfbff)}
+.photo-preview{height:120px;border-radius:10px;object-fit:cover}
+.footer{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:10px;background:var(--purple-2);color:white;border:none;cursor:pointer}
+.orange{background:var(--orange);color:white}
+.tracker{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.track-item{padding:8px 10px;border-radius:10px;background:#f6f0ff;border:1px solid #efe6ff}
+.dyslexic{font-family: "OpenDyslexic", Arial, sans-serif;letter-spacing:0.6px}
+.center{display:flex;align-items:center;justify-content:center}
+@media(max-width:720px){.header{gap:8px}.container{padding:12px}}

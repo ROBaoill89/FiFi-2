@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<title>FiFi — gentle daily check-in</title>
+</head>
+<body>
+<div id="app" class="container dyslexic">
+  <div class="header">
+    <div class="logo">FiFi</div>
+    <div>
+      <div class="h1">FiFi — gentle daily check-in</div>
+      <div class="small">Kind, simple routines for wellbeing</div>
+    </div>
+  </div>
+
+  <!-- Mood card -->
+  <div class="card" id="moodCard">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <strong>Daily mood</strong>
+      <div class="small" id="todayDate"></div>
+    </div>
+
+    <div class="emojis" id="emojiList" aria-label="Choose an emoji mood">
+      <!-- emojis inserted by JS -->
+    </div>
+
+    <div class="sentence-row" style="margin-top:10px">
+      <div style="flex:1">Right now, I am feeling</div>
+      <div style="flex:1">
+        <select id="emotionSelect" class="select" aria-label="complete the sentence">
+          <!-- options filled by JS -->
+        </select>
+      </div>
+      <button class="remind-btn" id="remindBtn">Remind me</button>
+    </div>
+    <div class="small" style="margin-top:8px">Each completed remind-session adds to the daily tracker.</div>
+  </div>
+
+  <!-- Remind modal (hidden) -->
+  <div id="remindModal" class="card" style="display:none;margin-top:14px" role="dialog" aria-modal="true">
+    <div><strong>Remind practice</strong></div>
+    <div style="margin-top:10px" id="remindText" class="center"></div>
+    <div style="margin-top:12px" id="remindControls" class="center">
+      <button id="startRemind" class="btn">Start</button>
+      <button id="stopRemind" class="btn" style="background:#ddd;color:#333;margin-left:8px">Close</button>
+    </div>
+    <div class="small" style="margin-top:10px">The microphone will listen for you repeating the phrase. You’ll be invited to say the line and then do it together.</div>
+  </div>
+
+  <!-- Journal -->
+  <div class="card" id="journalCard">
+    <strong>Journal (daily)</strong>
+    <div class="small">A short jot-down helps. Aim for at least one sentence.</div>
+    <textarea id="journalInput" class="journal" placeholder="Write something…"></textarea>
+    <div style="display:flex;gap:8px; margin-top:10px">
+      <button class="btn" id="saveJournal">Save journal</button>
+      <button class="btn orange" id="clearJournal">Clear</button>
+    </div>
+  </div>
+
+  <!-- Photo -->
+  <div class="card" id="photoCard">
+    <strong>Photo of the day</strong>
+    <div class="small">Take or choose one photo — suggestions: a plant, sky, cup of tea, paws, favourite object.</div>
+    <input type="file" accept="image/*" id="photoInput">
+    <div id="photoPreview"></div>
+  </div>
+
+  <!-- Medication & Water -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Medication reminders</strong>
+      <button id="editMeds" class="btn">Edit</button>
+    </div>
+    <div class="small">Set up to 4 daily reminders and check them off when taken.</div>
+    <div id="medList" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Water tracker</strong>
+      <button id="editWater" class="btn">Edit</button>
+    </div>
+    <div class="small">Set daily goal and mark glasses as you drink.</div>
+    <div id="waterRow" style="margin-top:10px"></div>
+  </div>
+
+  <!-- Tracker & congratulations -->
+  <div class="card">
+    <strong>Daily tracker</strong>
+    <div class="small">Completed items today</div>
+    <div id="trackerRow" class="tracker"></div>
+    <div id="congrats" style="margin-top:12px"></div>
+  </div>
+
+  <div style="height:70px"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
